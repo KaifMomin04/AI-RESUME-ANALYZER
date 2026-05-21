@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Screening</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            text-align: center;
+            padding: 40px;
+        }
+
+        textarea {
+            width: 60%;
+            height: 150px;
+            padding: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Resume Screening System</h2>
+
+    <form action="/predict" method="post" enctype="multipart/form-data">
+        <input type="file" name="resume_file" accept=".pdf">
+        <br><br>
+        <button type="submit">Predict</button>
+    </form>
+
+   {% if results %}
+    <div class="result">
+        <h3>Top Predictions:</h3>
+        <ul>
+            {% for role, score in results %}
+                <li>{{ role }} - {{ score }}%</li>
+            {% endfor %}
+        </ul>
+        <h3>Detected Skills :</h3>
+        <ul>
+            {% for skill in skills %}
+                <li>{{skill}}</li>
+            {% endfor %}    
+        </ul>
+    </div>
+{% endif %}
+
+</body>
+</html>
